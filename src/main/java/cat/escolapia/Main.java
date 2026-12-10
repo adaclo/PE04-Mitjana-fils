@@ -5,8 +5,9 @@ import java.util.Random;
 public class Main {
 
     public static final int MIDA_ARRAY = 10000;
+    public static final int NUM_FILS = 5;
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InterruptedException {
         int[] numeros = new int[MIDA_ARRAY];
         Random random = new Random();
 
@@ -16,5 +17,27 @@ public class Main {
         }
 
         System.out.println("Array de " + numeros.length + " posicions generat.");
+
+        int tramPerFil = MIDA_ARRAY / NUM_FILS;
+        Mitjana[] fils = new Mitjana[NUM_FILS];
+
+        // Creem i llancem els 5 fils, cadascun amb el seu tram de l'array
+        for (int i = 0; i < NUM_FILS; i++) {
+            int posInici = i * tramPerFil;
+            int posFinal = posInici + tramPerFil;
+            fils[i] = new Mitjana(numeros, posInici, posFinal);
+            fils[i].start();
+        }
+
+        // Esperem que tots els fils hagin acabat
+        double sumaMitjanes = 0;
+        for (int i = 0; i < NUM_FILS; i++) {
+            fils[i].join();
+            System.out.println("Fil " + i + " -> mitja: " + fils[i].getResultat());
+            sumaMitjanes += fils[i].getResultat();
+        }
+
+        double mitjaMultifil = sumaMitjanes / NUM_FILS;
+        System.out.println("Mitja total (multifil): " + mitjaMultifil);
     }
 }

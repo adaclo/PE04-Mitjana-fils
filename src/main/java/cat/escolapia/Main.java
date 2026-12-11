@@ -39,5 +39,20 @@ public class Main {
 
         double mitjaMultifil = sumaMitjanes / NUM_FILS;
         System.out.println("Mitja total (multifil): " + mitjaMultifil);
+
+        // Calculem la mitja al fil principal, sense fils, per comprovar el resultat
+        int sumaTotal = 0;
+        for (int i = 0; i < numeros.length; i++) {
+            sumaTotal += numeros[i];
+        }
+        double mitjaSeqencial = (double) sumaTotal / numeros.length;
+
+        System.out.println("Mitja total (fil principal): " + mitjaSeqencial);
+
+        if (mitjaMultifil == mitjaSeqencial) {
+            System.out.println("Les dues mitjes coincideixen!");
+        } else {
+            System.out.println("Les dues mitjes NO coincideixen.");
+        }
     }
 }

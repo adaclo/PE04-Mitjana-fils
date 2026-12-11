@@ -19,25 +19,25 @@ public class Main {
         System.out.println("Array de " + numeros.length + " posicions generat.");
 
         int tramPerFil = MIDA_ARRAY / NUM_FILS;
-        Mitjana[] fils = new Mitjana[NUM_FILS];
+        CalculFil[] fils = new CalculFil[NUM_FILS];
 
         // Creem i llancem els 5 fils, cadascun amb el seu tram de l'array
         for (int i = 0; i < NUM_FILS; i++) {
             int posInici = i * tramPerFil;
             int posFinal = posInici + tramPerFil;
-            fils[i] = new Mitjana(numeros, posInici, posFinal);
+            fils[i] = new CalculFil(numeros, posInici, posFinal);
             fils[i].start();
         }
 
-        // Esperem que tots els fils hagin acabat
-        double sumaMitjanes = 0;
+        // Esperem que tots els fils hagin acabat i sumem els seus resultats parcials
+        int sumaParcials = 0;
         for (int i = 0; i < NUM_FILS; i++) {
             fils[i].join();
-            System.out.println("Fil " + i + " -> mitja: " + fils[i].getResultat());
-            sumaMitjanes += fils[i].getResultat();
+            System.out.println("Fil " + i + " -> suma parcial: " + fils[i].getResultat());
+            sumaParcials += fils[i].getResultat();
         }
 
-        double mitjaMultifil = sumaMitjanes / NUM_FILS;
+        double mitjaMultifil = (double) sumaParcials / MIDA_ARRAY;
         System.out.println("Mitja total (multifil): " + mitjaMultifil);
 
         // Calculem la mitja al fil principal, sense fils, per comprovar el resultat
